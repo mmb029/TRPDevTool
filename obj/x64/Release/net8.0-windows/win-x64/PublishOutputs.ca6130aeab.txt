@@ -1,0 +1,3 @@
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\Release\net8.0-windows\publish\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\Release\net8.0-windows\publish\TRPIntegriCheck.dll.config
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\Release\net8.0-windows\publish\TRPIntegriCheck.exe

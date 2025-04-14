@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "hUymeuZ+CWI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\EVANS WANG\\source\\repos\\TRPIntegriCheck - backup\\TRPIntegriCheck.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\EVANS WANG\\.nuget\\packages\\microsoft.net.illink.tasks\\8.0.5\\microsoft.net.illink.tasks.8.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,95 @@
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.exe
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll.config
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.deps.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.runtimeconfig.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.MainForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.Properties.Resources.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.SettingsForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.GenerateResource.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfoInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfo.cs
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.CoreCompileInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\refint\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.genruntimeconfig.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck\obj\x64\Debug\net8.0-windows\ref\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.exe
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll.config
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.deps.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.runtimeconfig.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.MainForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.Properties.Resources.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.SettingsForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.GenerateResource.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfoInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfo.cs
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.CoreCompileInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\refint\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.genruntimeconfig.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - 複製 (2)\obj\x64\Debug\net8.0-windows\ref\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.exe
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll.config
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.deps.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.runtimeconfig.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.Properties.Resources.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.SettingsForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.GenerateResource.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfoInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfo.cs
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.CoreCompileInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\refint\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.genruntimeconfig.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\ref\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.exe
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll.config
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.deps.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.runtimeconfig.json
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.MainForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.Properties.Resources.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.SettingsForm.resources
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.GenerateResource.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfoInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfo.cs
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.CoreCompileInputs.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\refint\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.genruntimeconfig.cache
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup+\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\ref\TRPIntegriCheck.dll
+C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.MainForm.resources
+C:\backup\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.exe
+C:\backup\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll.config
+C:\backup\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.deps.json
+C:\backup\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.runtimeconfig.json
+C:\backup\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\backup\repos\TRPIntegriCheck - backup\bin\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.MainForm.resources
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.Properties.Resources.resources
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.SettingsForm.resources
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.GenerateResource.cache
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfoInputs.cache
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.AssemblyInfo.cs
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.csproj.CoreCompileInputs.cache
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.dll
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\refint\TRPIntegriCheck.dll
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.pdb
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\TRPIntegriCheck.genruntimeconfig.cache
+C:\backup\repos\TRPIntegriCheck - backup\obj\x64\Debug\net8.0-windows\ref\TRPIntegriCheck.dll
