@@ -38,9 +38,10 @@ namespace TRPIntegriCheck
             panelInfo = new Panel();
             tableLayoutPanel5 = new TableLayoutPanel();
             listBoxInfo = new ListBox();
-            dataGridViewMain = new DataGridView();
+            panelData = new BufferedPanel();
             panelControl = new Panel();
             tableLayoutPanel2 = new TableLayoutPanel();
+            chkRawTest = new CheckBox();
             tableLayoutPanel11 = new TableLayoutPanel();
             lblSNR = new Label();
             lblFrameRate = new Label();
@@ -110,15 +111,15 @@ namespace TRPIntegriCheck
             tableLayoutPanel10 = new TableLayoutPanel();
             label4 = new Label();
             listBoxCoordinates = new ListBox();
-            tmrRefreshData = new System.Windows.Forms.Timer(components);
             tmrPlayFrames = new System.Windows.Forms.Timer(components);
+            tabPage3 = new TabPage();
+            formsPlot1 = new ScottPlot.WinForms.FormsPlot();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             panelInfo.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewMain).BeginInit();
             panelControl.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             tableLayoutPanel11.SuspendLayout();
@@ -133,17 +134,19 @@ namespace TRPIntegriCheck
             tableLayoutPanel9.SuspendLayout();
             panel4.SuspendLayout();
             tableLayoutPanel10.SuspendLayout();
+            tabPage3.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
             // 
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage3);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1484, 561);
+            tabControl1.Size = new Size(1224, 561);
             tabControl1.TabIndex = 0;
             tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
@@ -153,7 +156,7 @@ namespace TRPIntegriCheck
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1476, 533);
+            tabPage1.Size = new Size(1216, 533);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Point Test";
             tabPage1.UseVisualStyleBackColor = true;
@@ -172,7 +175,7 @@ namespace TRPIntegriCheck
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 92F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.Size = new Size(1470, 527);
+            tableLayoutPanel1.Size = new Size(1210, 527);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // tableLayoutPanel3
@@ -181,13 +184,13 @@ namespace TRPIntegriCheck
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
             tableLayoutPanel3.Controls.Add(panelInfo, 1, 0);
-            tableLayoutPanel3.Controls.Add(dataGridViewMain, 0, 0);
+            tableLayoutPanel3.Controls.Add(panelData, 0, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Location = new Point(3, 95);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 1;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Size = new Size(1464, 399);
+            tableLayoutPanel3.Size = new Size(1204, 399);
             tableLayoutPanel3.TabIndex = 1;
             // 
             // panelInfo
@@ -195,7 +198,7 @@ namespace TRPIntegriCheck
             panelInfo.BackColor = Color.FromArgb(64, 64, 64);
             panelInfo.Controls.Add(tableLayoutPanel5);
             panelInfo.Dock = DockStyle.Fill;
-            panelInfo.Location = new Point(1267, 3);
+            panelInfo.Location = new Point(1007, 3);
             panelInfo.Name = "panelInfo";
             panelInfo.Size = new Size(194, 393);
             panelInfo.TabIndex = 0;
@@ -210,7 +213,7 @@ namespace TRPIntegriCheck
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 1;
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Absolute, 396F));
             tableLayoutPanel5.Size = new Size(194, 393);
             tableLayoutPanel5.TabIndex = 1;
             // 
@@ -225,17 +228,14 @@ namespace TRPIntegriCheck
             listBoxInfo.Size = new Size(188, 387);
             listBoxInfo.TabIndex = 2;
             // 
-            // dataGridViewMain
+            // panelData
             // 
-            dataGridViewMain.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewMain.Dock = DockStyle.Fill;
-            dataGridViewMain.Location = new Point(3, 3);
-            dataGridViewMain.Name = "dataGridViewMain";
-            dataGridViewMain.RowHeadersWidth = 51;
-            dataGridViewMain.Size = new Size(1258, 393);
-            dataGridViewMain.TabIndex = 1;
-            dataGridViewMain.CellFormatting += dataGridViewMain_CellFormatting;
-            dataGridViewMain.SelectionChanged += dataGridViewMain_SelectionChanged;
+            panelData.Dock = DockStyle.Fill;
+            panelData.Location = new Point(3, 3);
+            panelData.Name = "panelData";
+            panelData.Size = new Size(998, 393);
+            panelData.TabIndex = 1;
+            panelData.Paint += panelData_Paint;
             // 
             // panelControl
             // 
@@ -244,7 +244,7 @@ namespace TRPIntegriCheck
             panelControl.Dock = DockStyle.Fill;
             panelControl.Location = new Point(3, 3);
             panelControl.Name = "panelControl";
-            panelControl.Size = new Size(1464, 86);
+            panelControl.Size = new Size(1204, 86);
             panelControl.TabIndex = 3;
             // 
             // tableLayoutPanel2
@@ -279,6 +279,7 @@ namespace TRPIntegriCheck
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel2.Controls.Add(chkRawTest, 23, 1);
             tableLayoutPanel2.Controls.Add(tableLayoutPanel11, 10, 0);
             tableLayoutPanel2.Controls.Add(cmbTouchType, 2, 1);
             tableLayoutPanel2.Controls.Add(chkSaveFrame, 4, 1);
@@ -310,8 +311,21 @@ namespace TRPIntegriCheck
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel2.Size = new Size(1464, 86);
+            tableLayoutPanel2.Size = new Size(1204, 86);
             tableLayoutPanel2.TabIndex = 1;
+            // 
+            // chkRawTest
+            // 
+            chkRawTest.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            chkRawTest.AutoSize = true;
+            chkRawTest.ForeColor = SystemColors.ControlLightLight;
+            chkRawTest.Location = new Point(1259, 44);
+            chkRawTest.Name = "chkRawTest";
+            chkRawTest.Size = new Size(1, 19);
+            chkRawTest.TabIndex = 35;
+            chkRawTest.Text = "Raw Test";
+            chkRawTest.UseVisualStyleBackColor = true;
+            chkRawTest.CheckedChanged += cmbDataType_SelectedIndexChanged;
             // 
             // tableLayoutPanel11
             // 
@@ -447,7 +461,6 @@ namespace TRPIntegriCheck
             cmbTouchType.Name = "cmbTouchType";
             cmbTouchType.Size = new Size(77, 23);
             cmbTouchType.TabIndex = 33;
-            cmbTouchType.SelectedIndex = 0;
             cmbTouchType.SelectedIndexChanged += cmbDataType_SelectedIndexChanged;
             // 
             // chkSaveFrame
@@ -457,11 +470,11 @@ namespace TRPIntegriCheck
             chkSaveFrame.ForeColor = SystemColors.ControlLightLight;
             chkSaveFrame.Location = new Point(189, 44);
             chkSaveFrame.Name = "chkSaveFrame";
-            chkSaveFrame.Size = new Size(84, 19);
+            chkSaveFrame.Size = new Size(83, 19);
             chkSaveFrame.TabIndex = 31;
-            chkSaveFrame.Text = "SaveFrame";
+            chkSaveFrame.Text = "Record(R)";
             chkSaveFrame.UseVisualStyleBackColor = true;
-            chkSaveFrame.Click += chkSaveFrame_Click;
+            chkSaveFrame.CheckedChanged += chkSaveFrame_CheckedChanged;
             // 
             // lblExit
             // 
@@ -541,11 +554,11 @@ namespace TRPIntegriCheck
             lblDisplay.Anchor = AnchorStyles.Top;
             lblDisplay.AutoSize = true;
             lblDisplay.ForeColor = SystemColors.ControlLightLight;
-            lblDisplay.Location = new Point(287, 66);
+            lblDisplay.Location = new Point(280, 66);
             lblDisplay.Name = "lblDisplay";
-            lblDisplay.Size = new Size(48, 15);
+            lblDisplay.Size = new Size(61, 20);
             lblDisplay.TabIndex = 23;
-            lblDisplay.Text = "Display";
+            lblDisplay.Text = "Display(D)";
             lblDisplay.TextAlign = ContentAlignment.TopCenter;
             // 
             // lblStartStop
@@ -553,11 +566,11 @@ namespace TRPIntegriCheck
             lblStartStop.Anchor = AnchorStyles.Top;
             lblStartStop.AutoSize = true;
             lblStartStop.ForeColor = SystemColors.ControlLightLight;
-            lblStartStop.Location = new Point(18, 66);
+            lblStartStop.Location = new Point(11, 66);
             lblStartStop.Name = "lblStartStop";
-            lblStartStop.Size = new Size(33, 15);
+            lblStartStop.Size = new Size(48, 15);
             lblStartStop.TabIndex = 22;
-            lblStartStop.Text = "Start";
+            lblStartStop.Text = "Start(S)";
             lblStartStop.TextAlign = ContentAlignment.TopCenter;
             // 
             // panel3
@@ -591,7 +604,7 @@ namespace TRPIntegriCheck
             btnExit.Location = new Point(1121, 3);
             btnExit.Name = "btnExit";
             tableLayoutPanel2.SetRowSpan(btnExit, 2);
-            btnExit.Size = new Size(60, 60);
+            btnExit.Size = new Size(60, 59);
             btnExit.TabIndex = 10;
             btnExit.UseVisualStyleBackColor = false;
             btnExit.Click += btnExit_Click;
@@ -605,7 +618,7 @@ namespace TRPIntegriCheck
             btnFullScreen.Location = new Point(1023, 3);
             btnFullScreen.Name = "btnFullScreen";
             tableLayoutPanel2.SetRowSpan(btnFullScreen, 2);
-            btnFullScreen.Size = new Size(60, 60);
+            btnFullScreen.Size = new Size(60, 59);
             btnFullScreen.TabIndex = 9;
             btnFullScreen.UseVisualStyleBackColor = false;
             btnFullScreen.Click += btnFullScreen_Click;
@@ -619,7 +632,7 @@ namespace TRPIntegriCheck
             btnZoomIn.Location = new Point(953, 3);
             btnZoomIn.Name = "btnZoomIn";
             tableLayoutPanel2.SetRowSpan(btnZoomIn, 2);
-            btnZoomIn.Size = new Size(60, 60);
+            btnZoomIn.Size = new Size(60, 59);
             btnZoomIn.TabIndex = 8;
             btnZoomIn.UseVisualStyleBackColor = false;
             // 
@@ -632,7 +645,7 @@ namespace TRPIntegriCheck
             btnLoad.Location = new Point(883, 3);
             btnLoad.Name = "btnLoad";
             tableLayoutPanel2.SetRowSpan(btnLoad, 2);
-            btnLoad.Size = new Size(60, 60);
+            btnLoad.Size = new Size(60, 59);
             btnLoad.TabIndex = 7;
             btnLoad.UseVisualStyleBackColor = false;
             btnLoad.Click += btnLoad_Click;
@@ -646,7 +659,7 @@ namespace TRPIntegriCheck
             btnSave.Location = new Point(813, 3);
             btnSave.Name = "btnSave";
             tableLayoutPanel2.SetRowSpan(btnSave, 2);
-            btnSave.Size = new Size(60, 60);
+            btnSave.Size = new Size(60, 59);
             btnSave.TabIndex = 6;
             btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
@@ -660,7 +673,7 @@ namespace TRPIntegriCheck
             btnSetting.Location = new Point(351, 3);
             btnSetting.Name = "btnSetting";
             tableLayoutPanel2.SetRowSpan(btnSetting, 2);
-            btnSetting.Size = new Size(60, 60);
+            btnSetting.Size = new Size(60, 59);
             btnSetting.TabIndex = 5;
             btnSetting.UseVisualStyleBackColor = false;
             btnSetting.Click += btnSetting_Click;
@@ -674,7 +687,7 @@ namespace TRPIntegriCheck
             btnDisplay.Location = new Point(281, 3);
             btnDisplay.Name = "btnDisplay";
             tableLayoutPanel2.SetRowSpan(btnDisplay, 2);
-            btnDisplay.Size = new Size(60, 60);
+            btnDisplay.Size = new Size(60, 59);
             btnDisplay.TabIndex = 4;
             btnDisplay.UseVisualStyleBackColor = false;
             btnDisplay.Click += btnDisplay_Click;
@@ -688,7 +701,7 @@ namespace TRPIntegriCheck
             btnStartStop.Location = new Point(5, 3);
             btnStartStop.Name = "btnStartStop";
             tableLayoutPanel2.SetRowSpan(btnStartStop, 2);
-            btnStartStop.Size = new Size(60, 60);
+            btnStartStop.Size = new Size(60, 59);
             btnStartStop.TabIndex = 1;
             btnStartStop.UseVisualStyleBackColor = false;
             btnStartStop.Click += btnStartStop_Click;
@@ -701,7 +714,6 @@ namespace TRPIntegriCheck
             cmbDataType.Name = "cmbDataType";
             cmbDataType.Size = new Size(77, 23);
             cmbDataType.TabIndex = 2;
-            cmbDataType.SelectedIndex = 0;
             cmbDataType.SelectedIndexChanged += cmbDataType_SelectedIndexChanged;
             // 
             // chkShowData
@@ -715,6 +727,7 @@ namespace TRPIntegriCheck
             chkShowData.TabIndex = 3;
             chkShowData.Text = "ShowData";
             chkShowData.UseVisualStyleBackColor = true;
+            chkShowData.CheckedChanged += chkShowData_CheckedChanged;
             // 
             // panel1
             // 
@@ -734,7 +747,7 @@ namespace TRPIntegriCheck
             panelMessage.Dock = DockStyle.Fill;
             panelMessage.Location = new Point(3, 500);
             panelMessage.Name = "panelMessage";
-            panelMessage.Size = new Size(1464, 24);
+            panelMessage.Size = new Size(1204, 24);
             panelMessage.TabIndex = 4;
             // 
             // tableLayoutPanel4
@@ -748,8 +761,8 @@ namespace TRPIntegriCheck
             tableLayoutPanel4.Name = "tableLayoutPanel4";
             tableLayoutPanel4.RowCount = 1;
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
-            tableLayoutPanel4.Size = new Size(1464, 24);
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel4.Size = new Size(1204, 24);
             tableLayoutPanel4.TabIndex = 3;
             // 
             // lblMessage
@@ -770,7 +783,7 @@ namespace TRPIntegriCheck
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1476, 533);
+            tabPage2.Size = new Size(1216, 533);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Trace Test";
             tabPage2.UseVisualStyleBackColor = true;
@@ -789,7 +802,7 @@ namespace TRPIntegriCheck
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Absolute, 92F));
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel6.Size = new Size(1470, 527);
+            tableLayoutPanel6.Size = new Size(1210, 527);
             tableLayoutPanel6.TabIndex = 0;
             // 
             // panelControl_Trace
@@ -799,7 +812,7 @@ namespace TRPIntegriCheck
             panelControl_Trace.Dock = DockStyle.Fill;
             panelControl_Trace.Location = new Point(3, 3);
             panelControl_Trace.Name = "panelControl_Trace";
-            panelControl_Trace.Size = new Size(1464, 86);
+            panelControl_Trace.Size = new Size(1204, 86);
             panelControl_Trace.TabIndex = 0;
             // 
             // tableLayoutPanel7
@@ -847,7 +860,7 @@ namespace TRPIntegriCheck
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
             tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel7.Size = new Size(1464, 86);
+            tableLayoutPanel7.Size = new Size(1204, 86);
             tableLayoutPanel7.TabIndex = 0;
             // 
             // label6
@@ -871,7 +884,7 @@ namespace TRPIntegriCheck
             button1.Location = new Point(215, 3);
             button1.Name = "button1";
             tableLayoutPanel7.SetRowSpan(button1, 2);
-            button1.Size = new Size(60, 60);
+            button1.Size = new Size(60, 59);
             button1.TabIndex = 42;
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
@@ -920,7 +933,7 @@ namespace TRPIntegriCheck
             btnTraceSetting.Location = new Point(75, 3);
             btnTraceSetting.Name = "btnTraceSetting";
             tableLayoutPanel7.SetRowSpan(btnTraceSetting, 2);
-            btnTraceSetting.Size = new Size(60, 60);
+            btnTraceSetting.Size = new Size(60, 59);
             btnTraceSetting.TabIndex = 25;
             btnTraceSetting.UseVisualStyleBackColor = false;
             btnTraceSetting.Click += btnSetting_Click;
@@ -958,7 +971,7 @@ namespace TRPIntegriCheck
             button3.Location = new Point(145, 3);
             button3.Name = "button3";
             tableLayoutPanel7.SetRowSpan(button3, 2);
-            button3.Size = new Size(60, 60);
+            button3.Size = new Size(60, 59);
             button3.TabIndex = 4;
             button3.UseVisualStyleBackColor = false;
             button3.Click += btnFullScreen_Click;
@@ -972,7 +985,7 @@ namespace TRPIntegriCheck
             button2.Location = new Point(5, 3);
             button2.Name = "button2";
             tableLayoutPanel7.SetRowSpan(button2, 2);
-            button2.Size = new Size(60, 60);
+            button2.Size = new Size(60, 59);
             button2.TabIndex = 3;
             button2.UseVisualStyleBackColor = false;
             button2.Click += btnClear_Click;
@@ -1084,7 +1097,7 @@ namespace TRPIntegriCheck
             panelMessage_Trace.Dock = DockStyle.Fill;
             panelMessage_Trace.Location = new Point(3, 500);
             panelMessage_Trace.Name = "panelMessage_Trace";
-            panelMessage_Trace.Size = new Size(1464, 24);
+            panelMessage_Trace.Size = new Size(1204, 24);
             panelMessage_Trace.TabIndex = 2;
             // 
             // tableLayoutPanel8
@@ -1098,8 +1111,8 @@ namespace TRPIntegriCheck
             tableLayoutPanel8.Name = "tableLayoutPanel8";
             tableLayoutPanel8.RowCount = 1;
             tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
-            tableLayoutPanel8.Size = new Size(1464, 24);
+            tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel8.Size = new Size(1204, 24);
             tableLayoutPanel8.TabIndex = 0;
             // 
             // lblTraceMessage
@@ -1109,7 +1122,7 @@ namespace TRPIntegriCheck
             lblTraceMessage.ForeColor = SystemColors.ControlLightLight;
             lblTraceMessage.Location = new Point(3, 0);
             lblTraceMessage.Name = "lblTraceMessage";
-            lblTraceMessage.Size = new Size(1458, 24);
+            lblTraceMessage.Size = new Size(1198, 24);
             lblTraceMessage.TabIndex = 0;
             lblTraceMessage.Text = "Device is disconnected";
             lblTraceMessage.TextAlign = ContentAlignment.MiddleLeft;
@@ -1127,7 +1140,7 @@ namespace TRPIntegriCheck
             tableLayoutPanel9.Name = "tableLayoutPanel9";
             tableLayoutPanel9.RowCount = 1;
             tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel9.Size = new Size(1464, 399);
+            tableLayoutPanel9.Size = new Size(1204, 399);
             tableLayoutPanel9.TabIndex = 3;
             // 
             // panelTrace
@@ -1135,7 +1148,7 @@ namespace TRPIntegriCheck
             panelTrace.Dock = DockStyle.Fill;
             panelTrace.Location = new Point(3, 3);
             panelTrace.Name = "panelTrace";
-            panelTrace.Size = new Size(1258, 393);
+            panelTrace.Size = new Size(998, 393);
             panelTrace.TabIndex = 0;
             panelTrace.Paint += panelTrace_Paint;
             panelTrace.Resize += panelTrace_Resize;
@@ -1145,7 +1158,7 @@ namespace TRPIntegriCheck
             panel4.BackColor = Color.FromArgb(64, 64, 64);
             panel4.Controls.Add(tableLayoutPanel10);
             panel4.Dock = DockStyle.Fill;
-            panel4.Location = new Point(1267, 3);
+            panel4.Location = new Point(1007, 3);
             panel4.Name = "panel4";
             panel4.Size = new Size(194, 393);
             panel4.TabIndex = 1;
@@ -1193,23 +1206,43 @@ namespace TRPIntegriCheck
             // 
             tmrPlayFrames.Tick += tmrPlayFrames_Tick;
             // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(formsPlot1);
+            tabPage3.Location = new Point(4, 24);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(1216, 533);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "tabPage3";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // formsPlot1
+            // 
+            formsPlot1.DisplayScale = 1F;
+            formsPlot1.Dock = DockStyle.Fill;
+            formsPlot1.Location = new Point(3, 3);
+            formsPlot1.Name = "formsPlot1";
+            formsPlot1.Size = new Size(1210, 527);
+            formsPlot1.TabIndex = 0;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1484, 561);
+            ClientSize = new Size(1224, 561);
             Controls.Add(tabControl1);
             Name = "MainForm";
             Text = "TRPIntegriCheck";
             WindowState = FormWindowState.Maximized;
             FormClosed += MainForm_FormClosed;
+            KeyDown += MainForm_KeyDown;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel3.ResumeLayout(false);
             panelInfo.ResumeLayout(false);
             tableLayoutPanel5.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridViewMain).EndInit();
             panelControl.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             tableLayoutPanel2.PerformLayout();
@@ -1230,6 +1263,7 @@ namespace TRPIntegriCheck
             panel4.ResumeLayout(false);
             tableLayoutPanel10.ResumeLayout(false);
             tableLayoutPanel10.PerformLayout();
+            tabPage3.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -1246,7 +1280,6 @@ namespace TRPIntegriCheck
         private Panel panelMessage;
         private TableLayoutPanel tableLayoutPanel5;
         private TableLayoutPanel tableLayoutPanel6;
-        private DataGridView dataGridViewMain;
         private TableLayoutPanel tableLayoutPanel4;
         private Button btnStartStop;
         private ComboBox cmbDataType;
@@ -1262,7 +1295,6 @@ namespace TRPIntegriCheck
         private Panel panel3;
         private Panel panel2;
         private Label lblMessage;
-        private System.Windows.Forms.Timer tmrRefreshData;
         private System.Windows.Forms.Timer tmrPlayFrames;
         private Panel panelControl_Trace;
         private TableLayoutPanel tableLayoutPanel7;
@@ -1316,5 +1348,9 @@ namespace TRPIntegriCheck
         private Button btnPrevious;
         private Button btnPlayPause;
         private ProgressBar progressBarFrames;
+        private CheckBox chkRawTest;
+        private BufferedPanel panelData;
+        private TabPage tabPage3;
+        private ScottPlot.WinForms.FormsPlot formsPlot1;
     }
 }

@@ -4,6 +4,9 @@
     <_LastSelectedProfileId>C:\Users\EVANS WANG\source\repos\TRPIntegriCheck - backup\Properties\PublishProfiles\FolderProfile.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Update="BufferedDataGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="BufferedPanel.cs">
       <SubType>Component</SubType>
     </Compile>

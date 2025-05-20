@@ -5,10 +5,10 @@ namespace TRPIntegriCheck
     public static class Constants
     {
         // 常量定義        
-        public const int RxNum = 72;
-        public const int TxNum = 42;
-        public const int Columns = 72;
-        public const int Rows = 42;
+        public const int RxNum = 67;
+        public const int TxNum = 43;
+        public const int Columns = 67;
+        public const int Rows = 43;
 
         // 顏色定義
         public static Color[] pointColors = {Color.White, Color.Red, Color.OrangeRed, Color.Orange, Color.Gold, Color.HotPink, Color.Purple,
@@ -105,10 +105,17 @@ namespace TRPIntegriCheck
             [StructLayout(LayoutKind.Sequential, Pack = 1)]
             public unsafe struct TRPDriverRawDataSync
             {
-                public fixed byte Header[30];
-                public fixed byte RawData[6048];
-                public ushort RawDataCRC;
-                public ushort RawDataID;
+                //public fixed byte Header[30];
+                //public fixed byte RawData[6048];
+                //public ushort RawDataCRC;
+                //public ushort RawDataID;
+
+                public byte ucReportID;
+                public ushort usVendorID;
+                public byte ucVersion;
+                public ushort usScanTime;
+                public fixed byte szFFU[55];
+                public fixed byte szWaCHMRawData[72 * 46 * 2];
             }
 
             [StructLayout(LayoutKind.Sequential, Pack = 1)]
