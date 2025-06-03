@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\backup\\repos\\TRPIntegriCheck_wacom\\TRPIntegriCheck.csproj": {}
+    "C:\\backup\\repos\\TRPDevTools\\TRPIntegriCheck.csproj": {}
   },
   "projects": {
-    "C:\\backup\\repos\\TRPIntegriCheck_wacom\\TRPIntegriCheck.csproj": {
+    "C:\\backup\\repos\\TRPDevTools\\TRPIntegriCheck.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\backup\\repos\\TRPIntegriCheck_wacom\\TRPIntegriCheck.csproj",
+        "projectUniqueName": "C:\\backup\\repos\\TRPDevTools\\TRPIntegriCheck.csproj",
         "projectName": "TRPIntegriCheck",
-        "projectPath": "C:\\backup\\repos\\TRPIntegriCheck_wacom\\TRPIntegriCheck.csproj",
+        "projectPath": "C:\\backup\\repos\\TRPDevTools\\TRPIntegriCheck.csproj",
         "packagesPath": "C:\\Users\\Evans Wang\\.nuget\\packages\\",
-        "outputPath": "C:\\backup\\repos\\TRPIntegriCheck_wacom\\obj\\",
+        "outputPath": "C:\\backup\\repos\\TRPDevTools\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

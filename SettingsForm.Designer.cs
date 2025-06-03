@@ -29,12 +29,20 @@
         private void InitializeComponent()
         {
             tabControl1 = new TabControl();
+            tabDevice = new TabPage();
+            tableLayoutPanel5 = new TableLayoutPanel();
+            groupBox3 = new GroupBox();
+            radio300W = new RadioButton();
+            radioTCLVanGogh = new RadioButton();
+            radioYOGA = new RadioButton();
+            groupBox4 = new GroupBox();
+            txtIP = new TextBox();
+            btnAddOrDelete = new Button();
+            listBox1 = new ListBox();
             tabPage1 = new TabPage();
             tableLayoutPanel2 = new TableLayoutPanel();
             groupBox1 = new GroupBox();
             tableLayoutPanel3 = new TableLayoutPanel();
-            label14 = new Label();
-            cmbPhysical = new ComboBox();
             cmbThreshold2 = new ComboBox();
             cmbThreshold3 = new ComboBox();
             txtThreshold2 = new TextBox();
@@ -44,7 +52,6 @@
             label1 = new Label();
             txtThreshold1 = new TextBox();
             cmbThreshold1 = new ComboBox();
-            chkPhysical = new CheckBox();
             tabPage2 = new TabPage();
             tableLayoutPanel1 = new TableLayoutPanel();
             groupBox2 = new GroupBox();
@@ -70,6 +77,10 @@
             label5 = new Label();
             label4 = new Label();
             tabControl1.SuspendLayout();
+            tabDevice.SuspendLayout();
+            tableLayoutPanel5.SuspendLayout();
+            groupBox3.SuspendLayout();
+            groupBox4.SuspendLayout();
             tabPage1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -82,6 +93,7 @@
             // 
             // tabControl1
             // 
+            tabControl1.Controls.Add(tabDevice);
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Dock = DockStyle.Fill;
@@ -91,14 +103,129 @@
             tabControl1.Size = new Size(325, 408);
             tabControl1.TabIndex = 0;
             // 
+            // tabDevice
+            // 
+            tabDevice.Controls.Add(tableLayoutPanel5);
+            tabDevice.Location = new Point(4, 24);
+            tabDevice.Name = "tabDevice";
+            tabDevice.Padding = new Padding(3);
+            tabDevice.Size = new Size(317, 380);
+            tabDevice.TabIndex = 0;
+            tabDevice.Text = "Device Setting";
+            tabDevice.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanel5
+            // 
+            tableLayoutPanel5.ColumnCount = 1;
+            tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel5.Controls.Add(groupBox3, 0, 0);
+            tableLayoutPanel5.Controls.Add(groupBox4, 0, 1);
+            tableLayoutPanel5.Dock = DockStyle.Fill;
+            tableLayoutPanel5.Location = new Point(3, 3);
+            tableLayoutPanel5.Name = "tableLayoutPanel5";
+            tableLayoutPanel5.RowCount = 2;
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 80F));
+            tableLayoutPanel5.Size = new Size(311, 374);
+            tableLayoutPanel5.TabIndex = 1;
+            // 
+            // groupBox3
+            // 
+            groupBox3.Controls.Add(radio300W);
+            groupBox3.Controls.Add(radioTCLVanGogh);
+            groupBox3.Controls.Add(radioYOGA);
+            groupBox3.Dock = DockStyle.Fill;
+            groupBox3.Location = new Point(3, 3);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(305, 68);
+            groupBox3.TabIndex = 9;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Device Select";
+            // 
+            // radio300W
+            // 
+            radio300W.AutoSize = true;
+            radio300W.Location = new Point(16, 28);
+            radio300W.Name = "radio300W";
+            radio300W.Size = new Size(58, 19);
+            radio300W.TabIndex = 0;
+            radio300W.TabStop = true;
+            radio300W.Text = "300W";
+            radio300W.UseVisualStyleBackColor = true;
+            radio300W.CheckedChanged += DeviceRadio_CheckedChanged;
+            // 
+            // radioTCLVanGogh
+            // 
+            radioTCLVanGogh.AutoSize = true;
+            radioTCLVanGogh.Location = new Point(188, 28);
+            radioTCLVanGogh.Name = "radioTCLVanGogh";
+            radioTCLVanGogh.Size = new Size(100, 19);
+            radioTCLVanGogh.TabIndex = 2;
+            radioTCLVanGogh.TabStop = true;
+            radioTCLVanGogh.Text = "TCLVanGogh";
+            radioTCLVanGogh.UseVisualStyleBackColor = true;
+            radioTCLVanGogh.CheckedChanged += DeviceRadio_CheckedChanged;
+            // 
+            // radioYOGA
+            // 
+            radioYOGA.AutoSize = true;
+            radioYOGA.Location = new Point(100, 28);
+            radioYOGA.Name = "radioYOGA";
+            radioYOGA.Size = new Size(59, 19);
+            radioYOGA.TabIndex = 1;
+            radioYOGA.TabStop = true;
+            radioYOGA.Text = "YOGA";
+            radioYOGA.UseVisualStyleBackColor = true;
+            radioYOGA.CheckedChanged += DeviceRadio_CheckedChanged;
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(txtIP);
+            groupBox4.Controls.Add(btnAddOrDelete);
+            groupBox4.Controls.Add(listBox1);
+            groupBox4.Dock = DockStyle.Fill;
+            groupBox4.Location = new Point(3, 77);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(305, 294);
+            groupBox4.TabIndex = 10;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "TCP/IP Setting";
+            // 
+            // txtIP
+            // 
+            txtIP.Location = new Point(90, 253);
+            txtIP.Name = "txtIP";
+            txtIP.Size = new Size(209, 23);
+            txtIP.TabIndex = 2;
+            // 
+            // btnAddOrDelete
+            // 
+            btnAddOrDelete.Location = new Point(9, 253);
+            btnAddOrDelete.Name = "btnAddOrDelete";
+            btnAddOrDelete.Size = new Size(75, 23);
+            btnAddOrDelete.TabIndex = 1;
+            btnAddOrDelete.Text = "Add";
+            btnAddOrDelete.UseVisualStyleBackColor = true;
+            btnAddOrDelete.Click += btnAddOrDelete_Click;
+            // 
+            // listBox1
+            // 
+            listBox1.FormattingEnabled = true;
+            listBox1.ItemHeight = 15;
+            listBox1.Location = new Point(6, 22);
+            listBox1.Name = "listBox1";
+            listBox1.Size = new Size(293, 214);
+            listBox1.TabIndex = 0;
+            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            // 
             // tabPage1
             // 
             tabPage1.Controls.Add(tableLayoutPanel2);
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3, 3, 3, 3);
+            tabPage1.Padding = new Padding(3);
             tabPage1.Size = new Size(317, 380);
-            tabPage1.TabIndex = 0;
+            tabPage1.TabIndex = 1;
             tabPage1.Text = "Point Test";
             tabPage1.UseVisualStyleBackColor = true;
             // 
@@ -131,8 +258,6 @@
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 40F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Controls.Add(label14, 1, 0);
-            tableLayoutPanel3.Controls.Add(cmbPhysical, 2, 0);
             tableLayoutPanel3.Controls.Add(cmbThreshold2, 2, 2);
             tableLayoutPanel3.Controls.Add(cmbThreshold3, 2, 3);
             tableLayoutPanel3.Controls.Add(txtThreshold2, 1, 2);
@@ -142,7 +267,6 @@
             tableLayoutPanel3.Controls.Add(label1, 0, 3);
             tableLayoutPanel3.Controls.Add(txtThreshold1, 1, 1);
             tableLayoutPanel3.Controls.Add(cmbThreshold1, 2, 1);
-            tableLayoutPanel3.Controls.Add(chkPhysical, 0, 0);
             tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Location = new Point(3, 19);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -154,24 +278,6 @@
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel3.Size = new Size(299, 346);
             tableLayoutPanel3.TabIndex = 0;
-            // 
-            // label14
-            // 
-            label14.Anchor = AnchorStyles.None;
-            label14.AutoSize = true;
-            label14.Location = new Point(62, 7);
-            label14.Name = "label14";
-            label14.Size = new Size(55, 15);
-            label14.TabIndex = 10;
-            label14.Text = "報點模式";
-            // 
-            // cmbPhysical
-            // 
-            cmbPhysical.FormattingEnabled = true;
-            cmbPhysical.Location = new Point(143, 3);
-            cmbPhysical.Name = "cmbPhysical";
-            cmbPhysical.Size = new Size(93, 23);
-            cmbPhysical.TabIndex = 9;
             // 
             // cmbThreshold2
             // 
@@ -255,24 +361,14 @@
             cmbThreshold1.TabIndex = 6;
             cmbThreshold1.Visible = false;
             // 
-            // chkPhysical
-            // 
-            chkPhysical.Anchor = AnchorStyles.None;
-            chkPhysical.AutoSize = true;
-            chkPhysical.Location = new Point(12, 8);
-            chkPhysical.Name = "chkPhysical";
-            chkPhysical.Size = new Size(15, 14);
-            chkPhysical.TabIndex = 11;
-            chkPhysical.UseVisualStyleBackColor = true;
-            // 
             // tabPage2
             // 
             tabPage2.Controls.Add(tableLayoutPanel1);
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3, 3, 3, 3);
+            tabPage2.Padding = new Padding(3);
             tabPage2.Size = new Size(317, 380);
-            tabPage2.TabIndex = 1;
+            tabPage2.TabIndex = 2;
             tabPage2.Text = "Trace Test";
             tabPage2.UseVisualStyleBackColor = true;
             // 
@@ -536,6 +632,12 @@
             FormClosed += SettingsForm_FormClosed;
             Load += SettingsForm_Load;
             tabControl1.ResumeLayout(false);
+            tabDevice.ResumeLayout(false);
+            tableLayoutPanel5.ResumeLayout(false);
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             tabPage1.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
@@ -589,8 +691,15 @@
         private ComboBox cmbFinger3;
         private ComboBox cmbFinger2;
         private ComboBox cmbFinger1;
-        private Label label14;
-        private ComboBox cmbPhysical;
-        private CheckBox chkPhysical;
+        private TabPage tabDevice;
+        private TableLayoutPanel tableLayoutPanel5;
+        private GroupBox groupBox3;
+        private RadioButton radio300W;
+        private RadioButton radioTCLVanGogh;
+        private RadioButton radioYOGA;
+        private GroupBox groupBox4;
+        private ListBox listBox1;
+        private TextBox txtIP;
+        private Button btnAddOrDelete;
     }
 }

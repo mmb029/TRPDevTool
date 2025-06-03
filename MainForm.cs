@@ -6,6 +6,10 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System;
 using ScottPlot;
+using System.Net.Sockets;
+using System.Net;
+using System.Collections.Generic;
+using System.Collections.Specialized;
 
 namespace TRPIntegriCheck
 {
@@ -17,20 +21,20 @@ namespace TRPIntegriCheck
         private bool fTestMode = false;
 
         // Initialize pointers for shared memory
-        private readonly IntPtr _recvSharedMemoryClass;
-        private readonly IntPtr _sendSharedMemoryClass;
+        private IntPtr _recvSharedMemoryClass;
+        private IntPtr _sendSharedMemoryClass;
 
         // Core message object
         private CoreMessage _msg;
 
         // Buffer for sending data
-        private byte[] sendBuf = new byte[Rows * Columns * 2];
+        private byte[] sendBuf = new byte[YNum * XNum * 2];
         private int nRecveNumber = 0;
 
         // Data arrays and control variables
-        private byte[] byteDataArray = new byte[Rows * Columns * sizeof(short)];
-        private bool isThreadRunning = false;
-        private bool isResultShowing = false;
+        private byte[] byteDataArray = new byte[YNum * XNum * sizeof(short)];
+        private bool _IsThreadRunning = false;
+        private bool _IsResultShowing = false;
 
         // Cancellation token for task management
         private Task dataCollectionTask;
@@ -57,7 +61,6 @@ namespace TRPIntegriCheck
         private int threshold2Color;
         private int threshold3Color;
         private int physicalColor;
-        private bool showPhysical;
 
         // Fullscreen mode variables
         private bool fillScreenMode;
@@ -75,9 +78,9 @@ namespace TRPIntegriCheck
         // Stopwatch and data-related variables
         //private Stopwatch stopwatch = new Stopwatch();
         private static int _recvNumber = 0;
-        private int dataArrayLength = Rows * Columns;
-        private short[] dataArray = new short[Rows * Columns];
-        private short[] dvArray = new short[Rows * Columns];
+        private int dataArrayLength = YNum * XNum;
+        private short[] dataArray = new short[YNum * XNum];
+        private short[] dvArray = new short[YNum * XNum];
         private ushort _recvID;
         private double _signalNoise;
 
@@ -121,7 +124,7 @@ namespace TRPIntegriCheck
         private readonly int bufferFlushInterval = 1000; // Buffer flush interval (ms)
         private readonly int maxBufferSize = 500;
 
-        private readonly Font dataFont = new Font("Arial", 5);
+        private readonly Font dataFont = new Font("Arial", 6);
         // Test mode-related variables
         private bool dataReady = false;
         Random random = new Random();
@@ -134,10 +137,14 @@ namespace TRPIntegriCheck
         private System.Windows.Forms.Timer renderTimer;
 
         private List<short[]> allFrames = new List<short[]>();
-        //private List<ScottPlot.Plottable.SignalPlot> plots = new List<ScottPlot.Plottable.SignalPlot>();
         private CheckedListBox checkedListBox1;
         private TrackBar trackBarStart;
         private TrackBar trackBarEnd;
+
+        private bool _IsConnect = false;
+        private SocketRawDataProvider _tcpProvider;
+        private string _host;
+        private Bitmap? backgroundBitmap = null;
 
         public MainForm()
         {
@@ -163,42 +170,6 @@ namespace TRPIntegriCheck
             screenSize = Screen.PrimaryScreen.Bounds;
             this.DoubleBuffered = true;
             drawingSurface = new Bitmap(panelTrace.Width, panelTrace.Height);  // Create a new bitmap for drawing
-
-            if (fTestMode)
-            {
-
-            }
-            else
-            {
-                _recvSharedMemoryClass = CreateCSharedMemoryClass();
-                _sendSharedMemoryClass = CreateCSharedMemoryClass();
-
-                // Connect to shared memory
-                result = InitializeSharedMemory(_recvSharedMemoryClass, SHARED_MEMORY_SERVICE2APP_NAME);
-
-                if (result > 0)
-                {
-                    result = InitializeSharedMemory(_sendSharedMemoryClass, SHARED_MEMORY_APP2SERVICE_NAME);
-                }
-
-                if (result <= 0)
-                {
-                    lblMessage.Text = $"Failed to initialize SharedMemory";
-                    return;
-                }
-                else
-                {
-                    lblMessage.Text = $"Device is connected";
-                    lblTraceMessage.Text = "Device is connected";
-                }
-
-                // Configure settings
-                SendMessage(SharedMemoryMsgId.RequestGetConfig, sendBuf);
-                SetConfig();
-            }
-
-            btnStartStop.Enabled = true;
-            btnDisplay.Enabled = true;
         }
 
         #region Initialize Settings        
@@ -215,6 +186,12 @@ namespace TRPIntegriCheck
 
             cmbDataType.SelectedIndex = 0;
             cmbTouchType.SelectedIndex = 0;
+
+            string lastIP = Properties.Settings.Default.IpList?.Cast<string>().FirstOrDefault() ?? "";
+            if (!string.IsNullOrEmpty(lastIP))
+            {
+                _host = lastIP;
+            }
         }
 
         private void OnDebounceTimerElapsed(object sender, ElapsedEventArgs e)
@@ -241,26 +218,25 @@ namespace TRPIntegriCheck
 
             List<short> source = useRawData ? valuesList : dvList;
             int frameCount = frame;
-            int pointPerFrame = Rows * Columns;
+            int pointPerFrame = YNum * XNum;
 
             if (source == null || source.Count == 0 || source.Count < frameCount * pointPerFrame)
                 return;
 
-            // 準備每個感測點的 Y 值序列
             double[][] yValues = new double[pointPerFrame][];
             for (int i = 0; i < pointPerFrame; i++)
-                yValues[i] = new double[frameCount];
-
-            for (int f = 0; f < frameCount; f++)
             {
-                for (int i = 0; i < pointPerFrame; i++)
+                yValues[i] = new double[frameCount + 1];
+
+                yValues[i][0] = double.NaN;
+
+                for (int f = 0; f < frameCount; f++)
                 {
-                    yValues[i][f] = source[f * pointPerFrame + i];
+                    yValues[i][f + 1] = source[f * pointPerFrame + i];
                 }
             }
 
-            // X 軸：Frame 編號
-            double[] xs = Enumerable.Range(0, frameCount).Select(x => (double)x).ToArray();
+            double[] xs = Enumerable.Range(0, frameCount + 1).Select(x => (double)x).ToArray();
 
             for (int i = 0; i < pointPerFrame; i++)
             {
@@ -270,14 +246,91 @@ namespace TRPIntegriCheck
             plot.Title($"Sensor Curves ({(useRawData ? "RawData" : "DVData")})");
             plot.XLabel("Frame Index");
             plot.YLabel("Value");
-            //plot.SetAxisLimitsX(0, frameCount);
+            plot.Axes.SetLimitsX(0, frameCount);
             formsPlot1.Refresh();
         }
+
+        private void btnConnect_Click(object sender, EventArgs e)
+        {
+            if (!_IsConnect)
+            {
+                int result;
+                string selectedDevice = Properties.Settings.Default.SelectedDevice;
+                string exeDir = AppDomain.CurrentDomain.BaseDirectory;
+                string imagePath = Path.Combine(exeDir, "frame.png");
+
+
+
+                if (fTestMode)
+                {
+
+                }
+                else if (selectedDevice == "TCLVanGogh")
+                {
+                    _tcpProvider = new SocketRawDataProvider();
+
+                    LoadBackgroundImage(imagePath);
+                }
+                else
+                {
+                    _recvSharedMemoryClass = CreateCSharedMemoryClass();
+                    _sendSharedMemoryClass = CreateCSharedMemoryClass();
+
+                    // Connect to shared memory
+                    result = InitializeSharedMemory(_recvSharedMemoryClass, SHARED_MEMORY_SERVICE2APP_NAME);
+
+                    if (result > 0)
+                    {
+                        result = InitializeSharedMemory(_sendSharedMemoryClass, SHARED_MEMORY_APP2SERVICE_NAME);
+                    }
+
+                    if (result <= 0)
+                    {
+                        lblMessage.Text = $"Failed to initialize SharedMemory";
+                        return;
+                    }
+                    else
+                    {
+                        lblMessage.Text = $"Device is connected";
+                        lblTraceMessage.Text = "Device is connected";
+                    }
+
+                    // Configure settings
+                    SendMessage(SharedMemoryMsgId.RequestGetConfig, sendBuf);
+                    SetConfig();
+                }
+
+                btnStartStop.Enabled = true;
+                btnDisplay.Enabled = true;
+                _IsConnect = true;
+
+                btnConnect.BackgroundImage = Properties.Resources.link_off;
+                lblConnect.Text = "DisConnect";
+            }
+            else
+            {
+                _IsConnect = false;
+
+                btnConnect.BackgroundImage = Properties.Resources.link;
+                lblConnect.Text = "Connect";
+            }
+        }
+
+
+        private void LoadBackgroundImage(string path)
+        {
+            if (File.Exists(path))
+            {
+                backgroundBitmap?.Dispose();
+                backgroundBitmap = new Bitmap(path);
+            }
+        }
+
 
         #region Raw Data Processing
         private void btnStartStop_Click(object sender, EventArgs e)
         {
-            if (!isThreadRunning)
+            if (!_IsThreadRunning)
             {
                 btnStartStop.BackgroundImage = Properties.Resources.stop;
                 lblStartStop.Text = "Stop (S)";
@@ -293,7 +346,10 @@ namespace TRPIntegriCheck
 
         private void cmbDataType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            SetConfig();
+            if (_IsConnect)
+            {
+                SetConfig();
+            }
         }
 
         private void SetConfig()
@@ -325,22 +381,59 @@ namespace TRPIntegriCheck
             }
         }
 
+        //--------------------------------------------------
+        //MainThread
+        //--------------------------------------------------
         private void StartThread()
         {
-            isThreadRunning = true;
+            _IsThreadRunning = true;
             dataReady = false;
 
             frame = 0;
             valuesList.Clear();
             dvList.Clear();
             touchList.Clear();
-            //stopwatch.Start();
 
-            dataCollectionTokenSource = new CancellationTokenSource();
-            dataCollectionTask = Task.Run(() => DataCollectionLoop(dataCollectionTokenSource.Token));
+            string selectedDevice = Properties.Settings.Default.SelectedDevice;
+
+            if (selectedDevice == "TCLVanGogh")
+            {
+                if (IPAddress.TryParse(_host, out _))
+                    _tcpProvider.Start(_host);
+
+                _tcpProvider.RawDataReceived += TcpProvider_RawDataReceived;
+            }
+            else
+            {
+                dataCollectionTokenSource = new CancellationTokenSource();
+                dataCollectionTask = Task.Run(() => DataCollectionLoop(dataCollectionTokenSource.Token));
+            }
 
             fpsMonitorTokenSource = new CancellationTokenSource();
             fpsMonitorTask = Task.Run(() => FpsMonitorLoop(fpsMonitorTokenSource.Token));
+        }
+
+        private void TcpProvider_RawDataReceived(object? sender, int[] data)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(() => TcpProvider_RawDataReceived(sender, data));
+                return;
+            }
+
+            for (int i = 0; i < dataArray.Length && i < data.Length; i++)
+            {
+                dataArray[i] = (short)data[i];
+            }
+
+            //recvCount++;
+
+            if (isDataSave)
+            {
+                valuesList.AddRange(data.Select(d => (short)d));
+                frame++;
+                Invoke(() => DataToList());
+            }
         }
 
         private async Task FpsMonitorLoop(CancellationToken token)
@@ -364,6 +457,10 @@ namespace TRPIntegriCheck
                 });
             }
         }
+
+        //--------------------------------------------------
+        //DataCollection
+        //--------------------------------------------------
         private async Task DataCollectionLoop(CancellationToken token)
         {
             int result;
@@ -387,29 +484,9 @@ namespace TRPIntegriCheck
                 {
                     Invoke(() => DataToList());
                 }
-
-                //if (isResultShowing)
-                //{
-                //    TryRenderLatest();
-                //}
             }
         }
 
-        private void TryRenderLatest()
-        {
-            //if (isRendering) return;
-            //if ((DateTime.Now - lastRenderTime) < renderInterval) return;
-
-            isRendering = true;
-            lastRenderTime = DateTime.Now;
-
-            BeginInvoke(() =>
-            {
-                UpdateDataBitmap();
-                isRendering = false;
-                showCount++;
-            });
-        }
 
         private async Task<int> TestModeData()
         {
@@ -435,8 +512,6 @@ namespace TRPIntegriCheck
             dataReady = true;
             return 1;
         }
-
-
         private async Task<int> ReadSharedMemoryAsync()
         {
             try
@@ -444,7 +519,6 @@ namespace TRPIntegriCheck
                 int nRet = await Task.Run(() => CallRecv(_recvSharedMemoryClass, ref _msg));
                 if (nRet > 0)
                 {
-                    //UpdateUI(() => listBoxInfo.Items.Clear());
                     if (isDataSave)
                     {
                         frame++;
@@ -457,76 +531,6 @@ namespace TRPIntegriCheck
 
                     switch ((SharedMemoryMsgId)_msg.MsgID)
                     {
-                        #region Invalid
-                        case SharedMemoryMsgId.ResponseGetVersion:
-                            {
-                                string szVersion = Encoding.UTF8.GetString(buffer);
-                                UpdateUI(() => lblMessage.Text = $"Version: {szVersion}");
-
-                                break;
-                            }
-
-                        case SharedMemoryMsgId.ResponseGetOsEventMask:
-                            {
-                                bool bMaskOSEvent = BitConverter.ToBoolean(buffer, 0);
-                                UpdateUI(() => lblMessage.Text = $"OSEventMask: {bMaskOSEvent}");
-
-                                break;
-                            }
-
-                        case SharedMemoryMsgId.ResponseSetOsEventMask:
-                            {
-                                nRet = BitConverter.ToInt32(buffer, 0);
-                                UpdateUI(() => lblMessage.Text = $"OSEventMask: {nRet}");
-
-                                break;
-                            }
-
-                        case SharedMemoryMsgId.SendAllRawData:
-                            {
-                                //TRPDriverRawDataSync allRawData = WithPinnedBuffer(buffer, Marshal.PtrToStructure<TRPDriverRawDataSync>);
-                                //Buffer.BlockCopy(allRawData.RawData, 0, dataArray, 0, allRawData.RawData.Length);
-
-                                //_recvID = allRawData.RawDataID;
-                                //frameCount++;
-
-                                //UpdateUI(() => lblMessage.Text = $"OnReceiveSharedMemoryFunc: usRawDataID = {allRawData.RawDataID}");
-                                break;
-                            }
-
-                        case SharedMemoryMsgId.SendXyData:
-                            {
-                                //SharedMemoryXyData xyData = WithPinnedBuffer(buffer, Marshal.PtrToStructure<SharedMemoryXyData>);
-
-                                //UpdateUI(() => listBoxCoordinates.Items.Clear());
-
-                                //var fingerData = xyData.XyData.ReportHidFingerData[0];
-                                //fingerID = ((fingerData.FingerID & ~0x83) >> 2) - 1;
-                                //touchX = fingerData.LogicX;
-                                //touchY = fingerData.LogicY;
-
-                                //if (fingerID >= 0)
-                                //{
-                                //    if (coordTest)
-                                //    {
-                                //        lock (bufferLock)
-                                //        {
-                                //            coordinateBuffer.Add($"{touchX},{touchY}");
-                                //            if (coordinateBuffer.Count >= maxBufferSize)
-                                //            {
-                                //                _ = FlushBufferAsync(); // 在背景執行非同步批次寫入
-                                //            }
-                                //        }
-                                //    }
-                                //    else
-                                //    {
-                                //        UpdateUI(() => listBoxCoordinates.Items.Add($"FingerID: {fingerID} - X: {touchX}, Y: {touchY}"));
-                                //    }
-                                //}
-                                break;
-                            }
-                        #endregion
-
                         case SharedMemoryMsgId.ResponseGetConfig:
                             {
                                 string szConfig = Encoding.UTF8.GetString(buffer);
@@ -570,7 +574,7 @@ namespace TRPIntegriCheck
                                                             dataArray[i] = pShortData[i];
                                                         }
 
-                                                        //Reverse2DArray(dataArray, Rows, Columns);
+                                                        //Reverse2DArray(dataArray, YNum, XNum);
 
                                                         if (isDataSave)
                                                         {
@@ -596,7 +600,6 @@ namespace TRPIntegriCheck
                                                             dvList.AddRange(dvArray);
                                                         }
 
-                                                        //UpdateUI(() => lblMessage.Text = "ReportDataType.DVData");
                                                         break;
                                                     }
 
@@ -624,25 +627,10 @@ namespace TRPIntegriCheck
                                                                 physicalYs[i] = currentPhysicalY;
                                                                 logicXs[i] = currentLogicX;
                                                                 logicYs[i] = currentLogicY;
-                                                                //majors[i] = currentMajor;
 
-                                                                //if (coordTest)
-                                                                //{
-                                                                //    lock (bufferLock)
-                                                                //    {
-                                                                //        coordinateBuffer.Add($"{touchX},{touchY}");
-                                                                //        if (coordinateBuffer.Count >= maxBufferSize)
-                                                                //        {
-                                                                //            _ = FlushBufferAsync(); // 在背景執行非同步批次寫入
-                                                                //        }
-                                                                //    }
-                                                                //}
-                                                                //else
+                                                                if (!fillScreenMode)
                                                                 {
-                                                                    if (!fillScreenMode)
-                                                                    {
-                                                                        UpdateUI(() => listBoxCoordinates.Items.Add($"FingerID: {currentFingerID} - X: {currentLogicX}, Y: {currentLogicY}"));
-                                                                    }
+                                                                    UpdateUI(() => listBoxCoordinates.Items.Add($"FingerID: {currentFingerID} - X: {currentLogicX}, Y: {currentLogicY}"));
                                                                 }
                                                             }
                                                         }
@@ -720,7 +708,7 @@ namespace TRPIntegriCheck
                                                         TouchRecord* pTouchRecord = (TouchRecord*)pdata;
                                                         ushort pressure = pTouchRecord->Pressure;
 
-                                                        Console.WriteLine($"Pressure: {pressure}");
+                                                        //Console.WriteLine($"Pressure: {pressure}");
 
                                                         break;
                                                     }
@@ -845,8 +833,11 @@ namespace TRPIntegriCheck
         private void SendMessage(SharedMemoryMsgId messageId, byte[] buf)
         {
             int result;
+            string selectedDevice = Properties.Settings.Default.SelectedDevice;
 
             if (fTestMode)
+                result = 1;
+            else if (selectedDevice == "TCLVanGogh")
                 result = 1;
             else
                 result = WithPinnedBuffer(buf, bufPtr => CallSend(_sendSharedMemoryClass, (uint)messageId, 0, bufPtr, (uint)buf.Length, 0));
@@ -864,10 +855,8 @@ namespace TRPIntegriCheck
         #region Touch Display
         private void btnDisplay_Click(object sender, EventArgs e)
         {
-            isResultShowing = !isResultShowing;
+            _IsResultShowing = !_IsResultShowing;
 
-            showPhysical = Properties.Settings.Default.chkPhysical;
-            physicalColor = Properties.Settings.Default.cmbPhysical;
             threshold1 = Properties.Settings.Default.txtThreshold1;
             threshold2 = Properties.Settings.Default.txtThreshold2;
             threshold3 = Properties.Settings.Default.txtThreshold3;
@@ -875,7 +864,7 @@ namespace TRPIntegriCheck
             threshold2Color = Properties.Settings.Default.cmbThreshold2;
             threshold3Color = Properties.Settings.Default.cmbThreshold3;
 
-            if (isResultShowing)
+            if (_IsResultShowing)
             {
                 btnDisplay.BackgroundImage = Properties.Resources.display_off;
                 lblDisplay.Text = "Stop(D)";
@@ -907,6 +896,19 @@ namespace TRPIntegriCheck
             }
         }
 
+        private void TryRenderLatest()
+        {
+            isRendering = true;
+            lastRenderTime = DateTime.Now;
+
+            BeginInvoke(() =>
+            {
+                UpdateDataBitmap();
+                isRendering = false;
+                showCount++;
+            });
+        }
+
         private void DataToList()
         {
             progressBarFrames.Maximum = frame;
@@ -922,11 +924,48 @@ namespace TRPIntegriCheck
                 dataBitmap = new Bitmap(panelData.Width, panelData.Height);
             }
 
+            float cellWidth;
+            float cellHeight;
+            float offsetX = 0f;
+            float offsetY = 0f;
+            string selectedDevice = Properties.Settings.Default.SelectedDevice;
+
             using (Graphics graphics = Graphics.FromImage(dataBitmap))
             {
                 graphics.Clear(System.Drawing.Color.White);
-                float cellWidth = (float)panelData.Width / Columns;
-                float cellHeight = (float)panelData.Height / Rows;
+
+                if (backgroundBitmap != null)
+                {
+                    float panelW = panelData.Width;
+                    float panelH = panelData.Height;
+                    float imgW = backgroundBitmap.Width;
+                    float imgH = backgroundBitmap.Height;
+
+                    // 計算縮放比例 (以較小的為主，確保整張圖都畫得下)
+                    float scale = Math.Min(panelW / imgW, panelH / imgH);
+
+                    // 縮放後的圖片尺寸
+                    float drawW = imgW * scale;
+                    float drawH = imgH * scale;
+
+                    // 居中位置
+                    offsetX = (panelW - drawW) / 2;
+                    offsetY = (panelH - drawH) / 2;
+
+                    // 畫出圖片（保持比例、居中）
+                    graphics.DrawImage(backgroundBitmap, offsetX, offsetY, drawW, drawH);
+                }
+
+                if (selectedDevice == "TCLVanGogh")
+                {
+                    cellHeight = (float)panelData.Height / YNum;
+                    cellWidth = cellHeight + 1;
+                }
+                else
+                {
+                    cellWidth = (float)panelData.Width / XNum;
+                    cellHeight = (float)panelData.Height / YNum;
+                }
 
                 StringFormat stringFormat = new StringFormat
                 {
@@ -935,38 +974,52 @@ namespace TRPIntegriCheck
                 };
 
                 double maxValue = threshold1;
-                double minValue = -threshold3;
+                double minValue = threshold3;
 
-                for (int row = 0; row < Rows; row++)
+                for (int row = 0; row < YNum; row++)
                 {
-                    for (int col = 0; col < Columns; col++)
+                    for (int col = 0; col < XNum; col++)
                     {
-                        int index = row * Columns + col;
-                        short value;
-
-                        if (cmbDataType.SelectedIndex == 0)
-                            value = dataArray[index];
-                        else
-                            value = dvArray[index];
-
-                        if (value > maxValue) value = (short)maxValue;
-                        if (value < minValue) value = (short)minValue;
+                        int index = row * XNum + col;
+                        short value = (cmbDataType.SelectedIndex == 0) ? dataArray[index] : dvArray[index];
+                        double centerValue = (maxValue + minValue) / 2;
+                        double clampedValue = Math.Max(minValue, Math.Min(maxValue, value));
 
                         int r = 255, g = 255, b = 255;
-                        if (value >= 0)
-                            g = b = 255 - (int)(255.0 * value / maxValue);
+                        if (clampedValue >= centerValue)
+                        {
+                            double ratio = (clampedValue - centerValue) / (maxValue - centerValue);
+                            g = b = (int)(255 * (1 - ratio));
+                        }
                         else
-                            r = g = 255 - (int)(255.0 * -value / -minValue);
-
+                        {
+                            double ratio = (centerValue - clampedValue) / (centerValue - minValue);
+                            r = g = (int)(255 * (1 - ratio));
+                        }
+                        /*
                         using (Brush brush = new SolidBrush(System.Drawing.Color.FromArgb(r, g, b)))
                         {
                             graphics.FillRectangle(brush, col * cellWidth, row * cellHeight, cellWidth, cellHeight);
                         }
-
+                        
                         if (chkShowData.Checked)
                         {
                             RectangleF cellRect = new RectangleF(col * cellWidth, row * cellHeight, cellWidth, cellHeight);
                             graphics.DrawString(value.ToString(), dataFont, Brushes.Black, cellRect, stringFormat);
+                        }*/
+
+                        if (chkShowData.Checked)
+                        {
+                            RectangleF cellRect = new RectangleF(
+                                col * cellWidth + offsetX, 
+                                row * cellHeight + offsetY,
+                                cellWidth,
+                                cellHeight);
+
+                            using (Brush textBrush = new SolidBrush(System.Drawing.Color.FromArgb(r, g, b)))
+                            {
+                                graphics.DrawString(value.ToString(), dataFont, textBrush, cellRect, stringFormat);
+                            }
                         }
                     }
                 }
@@ -979,9 +1032,16 @@ namespace TRPIntegriCheck
         #region Stop and Close
         private void StopThread()
         {
-            dataCollectionTokenSource.Cancel();
-            //stopwatch.Stop();
-            isThreadRunning = false;
+            string selectedDevice = Properties.Settings.Default.SelectedDevice;
+            if (selectedDevice == "TCLVanGogh")
+            {
+                _tcpProvider.Stop();
+            }
+            else
+            {
+                dataCollectionTokenSource.Cancel();
+            }
+            _IsThreadRunning = false;
             dataReady = true;
             fpsMonitorTokenSource?.Cancel();
             fpsMonitorTask = null;
@@ -1004,9 +1064,14 @@ namespace TRPIntegriCheck
             Properties.Settings.Default.txtYMinorOffset = int.Parse(txtYMinorOffset.Text);
             Properties.Settings.Default.Save();
 
+            string selectedDevice = Properties.Settings.Default.SelectedDevice;
+
             if (fTestMode)
             {
-
+            }
+            else if (selectedDevice == "TCLVanGogh")
+            {
+                _tcpProvider?.Stop();
             }
             else
             {
@@ -1209,7 +1274,7 @@ namespace TRPIntegriCheck
                         sw.Write(datalist[j] + ",");
                         count++;
 
-                        if (count % Columns == 0)
+                        if (count % XNum == 0)
                         {
                             sw.WriteLine();
                         }
@@ -1253,7 +1318,7 @@ namespace TRPIntegriCheck
                             sw.WriteLine($"FingerID:{fingerID}");
                             sw.WriteLine($"xCenter:{physicalX}, yCenter:{physicalY}, xLogic:{logicX}, yLogic:{logicY}");
 
-                            int dvIndex = (frameNumber - 1) * dataArrayLength + physicalY * Columns + physicalX;
+                            int dvIndex = (frameNumber - 1) * dataArrayLength + physicalY * XNum + physicalX;
                             short dvValue = dvDataList[dvIndex];
                             sw.WriteLine($"DV:{dvValue}");
                         }
@@ -1487,7 +1552,7 @@ namespace TRPIntegriCheck
                 return;
 
             int frameIndex = progressBarFrames.Value - 1;
-            int dataArrayLength = Rows * Columns;
+            int dataArrayLength = YNum * XNum;
             int touchDataLength = 10;
 
             if (tabControl1.SelectedTab == tabPage1)
@@ -1563,7 +1628,7 @@ namespace TRPIntegriCheck
 
         private void progressBarFrames_MouseClick(object sender, MouseEventArgs e)
         {
-            if (isThreadRunning || tabControl1.SelectedTab != tabPage1)
+            if (_IsThreadRunning || tabControl1.SelectedTab != tabPage1)
             {
                 return;
             }
@@ -1590,7 +1655,7 @@ namespace TRPIntegriCheck
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            if (isThreadRunning || tabControl1.SelectedTab != tabPage1)
+            if (_IsThreadRunning || tabControl1.SelectedTab != tabPage1)
             {
                 return;
             }
@@ -1602,7 +1667,7 @@ namespace TRPIntegriCheck
 
         private void btnPrevious_Click(object sender, EventArgs e)
         {
-            if (isThreadRunning || tabControl1.SelectedTab != tabPage1)
+            if (_IsThreadRunning || tabControl1.SelectedTab != tabPage1)
             {
                 return;
             }
@@ -1718,7 +1783,7 @@ namespace TRPIntegriCheck
 
         private void DrawToBitmap()
         {
-            BeginInvoke(() =>
+            BeginInvoke((Delegate)(() =>
             {
                 if (drawingSurface.Width != panelTrace.Width || drawingSurface.Height != panelTrace.Height)
                 {
@@ -1851,7 +1916,7 @@ namespace TRPIntegriCheck
                 }
 
                 panelTrace.Invalidate();
-            });
+            }));
         }
 
         private void ToggleMajorMinor()
@@ -1959,12 +2024,6 @@ namespace TRPIntegriCheck
             SettingsForm settingsForm = new SettingsForm(selectedTabIndex);
             settingsForm.ShowDialog();
         }
-
-        private void chkSaveFrame_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (tabControl1.SelectedTab == tabPage3)
@@ -1978,14 +2037,13 @@ namespace TRPIntegriCheck
                 tableLayoutPanel11.Parent = tableLayoutPanel2;
                 btnNext.Enabled = true;
                 btnPrevious.Enabled = true;
-            }            
+            }
             else
             {
                 tableLayoutPanel11.Parent = tableLayoutPanel7;
                 btnNext.Enabled = false;
                 btnPrevious.Enabled = false;
             }
-            SetProgressBarValue(1);
         }
 
         private void MainForm_KeyDown(object sender, KeyEventArgs e)

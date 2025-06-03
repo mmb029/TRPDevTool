@@ -12,7 +12,7 @@ namespace TRPIntegriCheck.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.10.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.13.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -277,25 +277,24 @@ namespace TRPIntegriCheck.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int cmbPhysical {
+        public global::System.Collections.Specialized.StringCollection IpList {
             get {
-                return ((int)(this["cmbPhysical"]));
+                return ((global::System.Collections.Specialized.StringCollection)(this["IpList"]));
             }
             set {
-                this["cmbPhysical"] = value;
+                this["IpList"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool chkPhysical {
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SelectedDevice {
             get {
-                return ((bool)(this["chkPhysical"]));
+                return ((string)(this["SelectedDevice"]));
             }
             set {
-                this["chkPhysical"] = value;
+                this["SelectedDevice"] = value;
             }
         }
     }
