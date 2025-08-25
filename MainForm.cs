@@ -923,36 +923,32 @@ namespace TRPIntegriCheck
                 dataBitmap?.Dispose();
                 dataBitmap = new Bitmap(panelData.Width, panelData.Height);
             }
-
+			
             float cellWidth;
             float cellHeight;
-            float offsetX = 0f;
+            /*float offsetX = 0f;
             float offsetY = 0f;
-            string selectedDevice = Properties.Settings.Default.SelectedDevice;
+            string selectedDevice = Properties.Settings.Default.SelectedDevice;*/
 
             using (Graphics graphics = Graphics.FromImage(dataBitmap))
             {
                 graphics.Clear(System.Drawing.Color.White);
 
-                if (backgroundBitmap != null)
+                /*if (backgroundBitmap != null)
                 {
                     float panelW = panelData.Width;
                     float panelH = panelData.Height;
                     float imgW = backgroundBitmap.Width;
                     float imgH = backgroundBitmap.Height;
 
-                    // 計算縮放比例 (以較小的為主，確保整張圖都畫得下)
                     float scale = Math.Min(panelW / imgW, panelH / imgH);
 
-                    // 縮放後的圖片尺寸
                     float drawW = imgW * scale;
                     float drawH = imgH * scale;
 
-                    // 居中位置
                     offsetX = (panelW - drawW) / 2;
                     offsetY = (panelH - drawH) / 2;
 
-                    // 畫出圖片（保持比例、居中）
                     graphics.DrawImage(backgroundBitmap, offsetX, offsetY, drawW, drawH);
                 }
 
@@ -961,7 +957,7 @@ namespace TRPIntegriCheck
                     cellHeight = (float)panelData.Height / YNum;
                     cellWidth = cellHeight + 1;
                 }
-                else
+                else*/
                 {
                     cellWidth = (float)panelData.Width / XNum;
                     cellHeight = (float)panelData.Height / YNum;
@@ -1008,7 +1004,7 @@ namespace TRPIntegriCheck
                             graphics.DrawString(value.ToString(), dataFont, Brushes.Black, cellRect, stringFormat);
                         }*/
 
-                        if (chkShowData.Checked)
+                        /*if (chkShowData.Checked)
                         {
                             RectangleF cellRect = new RectangleF(
                                 col * cellWidth + offsetX, 
@@ -1020,6 +1016,16 @@ namespace TRPIntegriCheck
                             {
                                 graphics.DrawString(value.ToString(), dataFont, textBrush, cellRect, stringFormat);
                             }
+                        }*/
+						using (Brush brush = new SolidBrush(System.Drawing.Color.FromArgb(r, g, b)))
+                        {
+                            graphics.FillRectangle(brush, col * cellWidth, row * cellHeight, cellWidth, cellHeight);
+                        }
+						
+						if (chkShowData.Checked)
+                        {
+                            RectangleF cellRect = new RectangleF(col * cellWidth, row * cellHeight, cellWidth, cellHeight);
+                            graphics.DrawString(value.ToString(), dataFont, Brushes.Black, cellRect, stringFormat);
                         }
                     }
                 }
@@ -1390,7 +1396,7 @@ namespace TRPIntegriCheck
                 dataLoaded = loadRawData ? LoadRawOrDvDataFromCsv(dataFilePath, true) : LoadRawOrDvDataFromCsv(dataFilePath, false);
                 dataName = loadRawData ? "RawData" : "DVData";
 
-                if (dataLoaded)
+                /*if (dataLoaded)
                 {
                     MessageBox.Show("請選擇 TouchData 文件。", "步驟 2", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     if (openFileDialog.ShowDialog() == DialogResult.OK)
@@ -1408,7 +1414,7 @@ namespace TRPIntegriCheck
                 else
                 {
                     MessageBox.Show($"載入 {dataName} 資料失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                }*/
 
             }
             else

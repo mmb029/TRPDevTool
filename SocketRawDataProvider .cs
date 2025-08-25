@@ -24,6 +24,7 @@ namespace TRPIntegriCheck
 
         /*────────── REPORT_DATA_TYPE ──────────*/
         private const int REPORT_DATA_TYPE_RAWDATA = 0x01;
+        private const int REPORT_DATA_TYPE_DVDATA  = 0x02;
 
         /*────────── 欄位 ──────────*/
         private readonly byte[] _rx = new byte[BUF];     // 共用接收緩衝
@@ -183,7 +184,7 @@ namespace TRPIntegriCheck
 
             var body = buf.Slice(8, dsize);
 
-            if (dtype == REPORT_DATA_TYPE_RAWDATA)
+            if (dtype == REPORT_DATA_TYPE_RAWDATA || dtype == REPORT_DATA_TYPE_DVDATA)
             {
 
                 if (dsize - (4 * 2) < 576 * 2) return false;
