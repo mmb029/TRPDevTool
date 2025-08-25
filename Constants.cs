@@ -5,13 +5,11 @@ namespace TRPIntegriCheck
     public static class Constants
     {
         // 常量定義        
-        public const int XNum = 16;
-        public const int YNum = 36;
-        /*
-        public const int RxNum = 67;
-        public const int TxNum = 43;
+        //public const int XNum = 16;
+        //public const int YNum = 36;
+
         public const int XNum = 67;
-        public const int YNum = 43;*/
+        public const int YNum = 43;
 
         // 顏色定義
         public static Color[] pointColors = {Color.White, Color.Red, Color.OrangeRed, Color.Orange, Color.Gold, Color.HotPink, Color.Purple,
